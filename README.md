@@ -1,5 +1,5 @@
 
-# Zalith Launcher 2+ (PLUS)
+# Zalith Launcher 2+ (Potato Edition)
 
 [**「English」**](./README.md) | [中文（简体）](./README_ZH_CN.md) | [中文（台灣）](./README_ZH_TW.md) | [Türkçe](./README_TR.md)
 
