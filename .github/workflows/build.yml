@@ -49,10 +49,11 @@ jobs:
         with:
           add-job-summary: "on-failure"
 
-      - name: Install LTW Android toolchain
-        uses: android-actions/setup-android@v3
+      - name: Install Android native toolchains
+        uses: android-actions/setup-android@v4
         with:
           packages: |
+            ndk;25.2.9519653
             ndk;28.2.13676358
             cmake;3.22.1
 
