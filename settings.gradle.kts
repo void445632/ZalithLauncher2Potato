@@ -31,3 +31,6 @@ include(":LayerController")
 include(":ColorPicker")
 include(":Terracotta")
 include(":InputMap")
+
+include(":LTW")
+project(":LTW").projectDir = file("third_party/LTW/ltw")
