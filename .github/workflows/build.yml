@@ -62,10 +62,7 @@ jobs:
       - name: Install Android native toolchains
         uses: android-actions/setup-android@v4
         with:
-          packages: |
-            ndk;25.2.9519653
-            ndk;28.2.13676358
-            cmake;3.22.1
+          packages: ndk;25.2.9519653 ndk;28.2.13676358 cmake;3.22.1
 
       - name: Build APK for ${{ matrix.arch }}
         run: |
