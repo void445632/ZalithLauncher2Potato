@@ -1,9 +1,6 @@
 name: Build APK
 
 on:
-  push:
-    branches:
-      - feature/ltw-renderer
   workflow_dispatch:
     inputs:
       variant:
