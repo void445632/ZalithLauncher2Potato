@@ -24,7 +24,6 @@ import com.movtery.zalithlauncher.game.renderer.renderers.KopperZinkRenderer
 import com.movtery.zalithlauncher.game.renderer.renderers.NGGL4ESRenderer
 import com.movtery.zalithlauncher.game.renderer.renderers.LTWRenderer
 import com.movtery.zalithlauncher.game.renderer.renderers.PanfrostRenderer
-import com.movtery.zalithlauncher.game.renderer.renderers.MobileGluesRenderer
 import com.movtery.zalithlauncher.game.renderer.renderers.VirGLRenderer
 import com.movtery.zalithlauncher.utils.logging.Logger
 
@@ -54,7 +53,7 @@ object Renderers {
             LTWRenderer,
             GL4ESRenderer,
             KopperZinkRenderer,
-            MobileGluesRenderer,
+            // MobileGlues is provided by its external renderer plugin; this APK does not bundle libMobileGlues.so.
             VirGLRenderer,
             FreedrenoRenderer,
             PanfrostRenderer
