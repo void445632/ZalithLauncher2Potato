@@ -34,7 +34,13 @@ object LTWRenderer : RendererInterface {
     override fun getRendererSummary(): String =
         "OpenGL 3.3 compatibility wrapper over OpenGL ES 3"
 
-    override fun getRendererEnv(): Lazy<Map<String, String>> = lazy { emptyMap() }
+    override fun getRendererEnv(): Lazy<Map<String, String>> = lazy {
+        mapOf(
+            // Route EGL entry points through LTW so it can track the current context
+            // and apply its OpenGL ES 3 config translation.
+            "LIBGL_GLES" to "libltw.so"
+        )
+    }
 
     override fun getDlopenLibrary(): Lazy<List<String>> = lazy { emptyList() }
 
