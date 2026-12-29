@@ -1,4 +1,5 @@
 #include <EGL/egl.h>
+#include <EGL/eglext.h>
 #include <android/log.h>
 #include <android/native_window.h>
 #include <android/native_window_jni.h>
@@ -123,7 +124,21 @@ gl_render_window_t* gl_init_context(gl_render_window_t *share) {
 
     int libgl_es = strtol(getenv("LIBGL_ES"), NULL, 0);
     if (libgl_es < 0 || libgl_es > INT16_MAX) libgl_es = 2;
-    const EGLint egl_context_attributes[] = { EGL_CONTEXT_CLIENT_VERSION, libgl_es, EGL_NONE };
+    /*
+     * LTW requires a forward-compatible flag for an OpenGL 3.0 context request.
+     * It consumes this attribute itself and creates the underlying GLES context.
+     * Keep the normal attribute list unchanged for every other renderer.
+     */
+    const char *renderer = getenv("POJAV_RENDERER");
+    EGLint egl_context_attributes[] = {
+        EGL_CONTEXT_CLIENT_VERSION, libgl_es,
+        EGL_NONE, EGL_NONE, EGL_NONE
+    };
+    if (renderer != NULL && strcmp(renderer, "opengles3_ltw") == 0) {
+        egl_context_attributes[2] = EGL_CONTEXT_OPENGL_FORWARD_COMPATIBLE;
+        egl_context_attributes[3] = EGL_TRUE;
+        egl_context_attributes[4] = EGL_NONE;
+    }
     bundle->context = eglCreateContext_p(g_EglDisplay, bundle->config, share == NULL ? EGL_NO_CONTEXT : share->context, egl_context_attributes);
 
     if (bundle->context == EGL_NO_CONTEXT)

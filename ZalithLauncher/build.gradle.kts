@@ -226,6 +226,7 @@ dependencies {
     implementation(project(":ColorPicker"))
     implementation(project(":Terracotta"))
     implementation(project(":InputMap"))
+    implementation(project(":LTW"))
     //Utils
     implementation(libs.bytehook)
     implementation(libs.gson)
